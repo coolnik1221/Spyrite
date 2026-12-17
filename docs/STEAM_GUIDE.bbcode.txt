@@ -1,0 +1,65 @@
+[h1]Transfer your PS3 save to Tales of Xillia Remastered[/h1]
+
+This guide shows how to move a PS3 save of Tales of Xillia (BLUS31006) to the PC Remastered version with the free tool [b]Spyrite[/b]. You keep your party, levels, items, artes, Lilium Orb growth, titles, story progress and the clear star.
+
+[b]Download:[/b] https://github.com/coolnik1221/Spyrite/releases
+
+[h2]Testers wanted[/h2]
+This tool is in public testing. Every save is different, so each report helps. Please convert your save, play it for a while (menus, battles, area changes, quests), and report the result on the GitHub page (Issues > New issue > Save test report). Reports of saves that work are useful too.
+
+[h2]Before you start[/h2]
+[list]
+[*]Windows 10 or 11, and the game installed from Steam.
+[*]A [b]decrypted[/b] PS3 save folder (for example from Apollo Save Tool). It must hold SAVE, PARAM.SFO and ICON0.PNG. Encrypted saves do not work.
+[*]At least one save made on PC. Start a new game and save one time.
+[*]Use only games and saves that you own.
+[/list]
+
+[h2]Step 1: Back up[/h2]
+Copy this folder to a safe place:
+[code]%USERPROFILE%\AppData\LocalLow\BANDAI NAMCO Entertainment\Tales of Xillia Remastered\Save[/code]
+Then turn [b]Steam Cloud off[/b] for the game (Properties > General). If you do not, Steam can put the old files back.
+
+[h2]Step 2: Get Spyrite running[/h2]
+[list]
+[*][b]Exe:[/b] start Spyrite.exe. If the release has no exe, double-click build_exe.bat one time (it needs Python 3.7+ only to build).
+[*][b]From source:[/b] double-click run_gui.bat. It finds Python and installs what it needs.
+[/list]
+
+[h2]Step 3: Convert[/h2]
+[olist]
+[*]Check the [b]PC save folder[/b]. Spyrite finds it automatically (the folder named after your Steam ID). Click [b]Scan[/b] to see the free slots.
+[*]Select the PC game folder and click [b]Extract keys[/b]. The key comes from your own install. The tool does not include it.
+[*]Click [b]Add[/b] and select your decrypted PS3 save folder (for example BLUS31006_SAVE1_001). You can add more than one.
+[*]Click [b]Convert[/b]. Each save goes into the next free slot. The self-check in the log must pass.
+[*]Close the game. Click [b]Install[/b]. The tool makes a zip backup of the save folder first.
+[/olist]
+
+[h2]Step 4: Load[/h2]
+Start the game and open Load Game. A cleared PS3 save loads right before the final boss, as on the PS3.
+
+[h2]How it works (short)[/h2]
+A save port is one of three levels:
+[table]
+[tr][th]Level[/th][th]What changes[/th][th]What the tool must do[/th][/tr]
+[tr][td]1. Byte swap[/td][td]Only byte order, checksum, encryption[/td][td]Swap each field with the correct width[/td][/tr]
+[tr][td]2. Translation[/td][td]Same fields, moved or resized blocks[/td][td]Copy blocks to new places and swap[/td][/tr]
+[tr][td]3. Reconstruction[/td][td]Different layout or flag order[/td][td]Decode the meaning, write the PC form[/td][/tr]
+[/table]
+Xillia is [b]level 2 to 3[/b]: the PS3 save has 34 binary blocks, and the PC save has JSON blocks with the same names and fields. The tool reads each PS3 field and writes the PC field. Positions, directions and flag arrays change their form. Two small rules come from in-game tests: the PS3 value 0 for "no current side event" becomes -1 on PC (without it the screen stays black at load), and the PS3 DLC use flags are cleared (the game then gives your PC DLC items again). Your PC save gives only the PC-only data (settings, key bindings). The tool never invents a game value.
+
+[h2]Tested with the following data[/h2]
+[table]
+[tr][th]Save[/th][th]Content[/th][th]Result on PC[/th][/tr]
+[tr][td]Author's PS3 slot 001[/td][td]Jude route, cleared, Lv 64[/td][td]Works: field, minimap, world map, menus, DLC items[/td][/tr]
+[tr][td]Author's PS3 slot 002[/td][td]Milla route, cleared, Lv 99[/td][td]Works: same checks[/td][/tr]
+[/table]
+
+[h2]Known issues[/h2]
+[list]
+[*]Only cleared saves were tested. Saves at other story points need tests.
+[*]Battles are not fully tested.
+[/list]
+
+[h2]Problems?[/h2]
+Restore your backup, then report the problem on the GitHub page with the Save test report template. Attach the converter log, the game's Player.log (copy it right after a problem) and, if you can, the save.
